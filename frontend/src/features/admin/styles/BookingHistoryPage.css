@@ -1,0 +1,301 @@
+
+/* =========================================
+   BOOKING HISTORY PAGE
+   Filters, records, pagination and exports
+========================================= */
+
+.history-toolbar {
+  align-items: flex-start;
+  flex-wrap: wrap;
+}
+
+.history-toolbar > div:first-child {
+  flex: 1 1 220px;
+  min-width: 180px;
+}
+
+.history-toolbar > div:first-child h2 {
+  margin-bottom: 5px;
+}
+
+.history-toolbar > div:first-child p {
+  margin: 0;
+}
+
+/* =========================================
+   HISTORY FILTERS
+========================================= */
+
+.history-filters {
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 12px;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.history-filters > label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 150px;
+  max-width: 100%;
+}
+
+.history-filters > label > span {
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.history-filters select,
+.history-filters input {
+  width: 100%;
+  min-width: 0;
+  min-height: 42px;
+  padding: 9px 12px;
+}
+
+.history-filters .search-field {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 9px;
+  min-width: 210px;
+}
+
+.history-filters .search-field svg {
+  flex-shrink: 0;
+}
+
+.history-filters .search-field select {
+  flex: 1;
+  min-width: 0;
+}
+
+.history-filters .filter-select {
+  min-width: 155px;
+  max-width: 100%;
+}
+
+/* Custom date range row */
+
+.management-panel > .history-filters:not(.panel-toolbar .history-filters) {
+  justify-content: flex-start;
+  padding: 16px 20px;
+}
+
+/* =========================================
+   PAGINATION
+========================================= */
+
+.pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 14px;
+  padding: 20px;
+}
+
+.pagination span {
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-align: center;
+}
+
+/* =========================================
+   REPORT EXPORT DIALOG
+========================================= */
+
+.report-export-dialog {
+  width: min(520px, calc(100vw - 32px));
+  max-width: 100%;
+}
+
+.report-export-dialog .modal-header {
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.report-export-dialog .modal-header > div {
+  min-width: 0;
+}
+
+.report-export-dialog .modal-header h2 {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.report-export-dialog .modal-header p {
+  margin: 7px 0 0;
+  line-height: 1.5;
+}
+
+.report-export-options {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+  padding: 20px 0;
+}
+
+.report-format-option {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  min-width: 0;
+  padding: 15px;
+  text-align: left;
+  cursor: pointer;
+  border: 1px solid var(--border-color, #e5e7eb);
+  border-radius: 10px;
+  background: var(--surface-color, #ffffff);
+  color: inherit;
+  transition:
+    border-color 160ms ease,
+    background-color 160ms ease,
+    transform 160ms ease;
+}
+
+.report-format-option:hover:not(:disabled) {
+  border-color: var(--primary-color, #2563eb);
+  background: var(--surface-hover, #f8fafc);
+}
+
+.report-format-option:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.report-format-option:focus-visible {
+  outline: 3px solid var(--focus-color, rgba(37, 99, 235, 0.25));
+  outline-offset: 2px;
+}
+
+.report-format-option:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.report-format-option > svg {
+  flex-shrink: 0;
+}
+
+.report-format-option > span {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.report-format-option strong {
+  font-size: 0.95rem;
+  font-weight: 650;
+}
+
+.report-format-option small {
+  font-size: 0.8rem;
+  line-height: 1.4;
+  opacity: 0.75;
+  overflow-wrap: anywhere;
+}
+
+.report-export-dialog .modal-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 850px) {
+  .history-toolbar {
+    align-items: stretch;
+  }
+
+  .history-toolbar .history-filters {
+    justify-content: flex-start;
+    width: 100%;
+  }
+
+  .history-filters .search-field {
+    flex: 1 1 220px;
+  }
+
+  .history-filters .filter-select {
+    flex: 1 1 150px;
+  }
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 600px) {
+  .history-filters {
+    align-items: stretch;
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .history-filters > label,
+  .history-filters .search-field,
+  .history-filters .filter-select {
+    width: 100%;
+    min-width: 0;
+    max-width: none;
+  }
+
+  .history-filters .search-field {
+    flex: 1 1 auto;
+  }
+
+  .management-panel > .history-filters:not(.panel-toolbar .history-filters) {
+    padding: 14px;
+  }
+
+  .pagination {
+    gap: 10px;
+    padding: 16px 12px;
+  }
+
+  .pagination button {
+    flex: 1 1 100px;
+  }
+
+  .report-export-dialog {
+    width: calc(100vw - 24px);
+  }
+
+  .report-export-dialog .modal-footer button {
+    width: 100%;
+  }
+}
+
+/* =========================================
+   VERY SMALL PHONES
+========================================= */
+
+@media (max-width: 380px) {
+  .history-toolbar > div:first-child {
+    min-width: 0;
+  }
+
+  .report-format-option {
+    gap: 10px;
+    padding: 12px;
+  }
+
+  .report-format-option > svg {
+    width: 21px;
+    height: 21px;
+  }
+
+  .report-export-dialog .modal-header {
+    gap: 8px;
+  }
+}

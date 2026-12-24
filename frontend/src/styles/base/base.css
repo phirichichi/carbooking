@@ -1,0 +1,51 @@
+/*frontend/src/styles/base/base.css*/
+/* =========================================
+   GLOBAL FOUNDATION
+========================================= */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  min-width: 320px;
+  min-height: 100%;
+  scroll-behavior: smooth;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+/* Prevent flex and grid children from forcing
+   their parent wider than the available space. */
+
+.dashboard-shell,
+.dashboard-main,
+.dashboard-content,
+.dashboard-page,
+.admin-page,
+.management-panel {
+  min-width: 0;
+}
+
+/* Respect users who prefer reduced motion. */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

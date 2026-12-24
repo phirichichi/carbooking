@@ -1,0 +1,822 @@
+
+/* frontend/src/features/employee/styles/employee.css */
+
+/* =========================================
+   EMPLOYEE PAGE STRUCTURE
+========================================= */
+
+.employee-page {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  width: 100%;
+  min-width: 0;
+}
+
+.employee-page > * {
+  min-width: 0;
+}
+
+.employee-page p,
+.employee-page h1,
+.employee-page h2,
+.employee-page h3 {
+  overflow-wrap: anywhere;
+}
+
+/* =========================================
+   EMPLOYEE TOOLBARS
+========================================= */
+
+.employee-page-toolbar,
+.employee-booking-top,
+.employee-booking-footer,
+.employee-profile-heading,
+.employee-passenger-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.employee-page-toolbar {
+  min-width: 0;
+  margin: 30px 0 20px;
+}
+
+.employee-page-toolbar > div {
+  min-width: 0;
+}
+
+.employee-page-toolbar h2,
+.employee-passenger-heading h3 {
+  margin: 0;
+}
+
+.employee-page-toolbar h2 {
+  color: #182334;
+  font-size: 18px;
+}
+
+.employee-page-toolbar p,
+.employee-passenger-heading p {
+  margin: 5px 0 0;
+  color: #748394;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+/* =========================================
+   EMPLOYEE WELCOME PANEL
+========================================= */
+
+.employee-welcome {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  min-width: 0;
+}
+
+.employee-welcome > div {
+  min-width: 0;
+}
+
+.employee-welcome-link,
+.employee-text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 15px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.employee-welcome-link {
+  color: #ffffff;
+  font-size: 13px;
+}
+
+.employee-welcome-link:hover {
+  text-decoration: underline;
+}
+
+.employee-text-link {
+  justify-content: center;
+  flex-shrink: 0;
+  color: #176da8;
+  font-size: 12px;
+}
+
+.employee-text-link:hover {
+  color: #10598c;
+  text-decoration: underline;
+}
+
+/* =========================================
+   EMPLOYEE DASHBOARD STATISTICS
+========================================= */
+
+.employee-dashboard-stats {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.employee-dashboard-stats .stat-card {
+  min-width: 0;
+}
+
+/* =========================================
+   EMPLOYEE VEHICLE GRID
+========================================= */
+
+.employee-vehicle-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  min-width: 0;
+}
+
+.employee-vehicle-grid > * {
+  min-width: 0;
+}
+
+/* =========================================
+   EMPLOYEE CARDS
+========================================= */
+
+.employee-vehicle-card,
+.employee-booking-card,
+.employee-profile-card {
+  min-width: 0;
+  padding: 20px;
+  border: 1px solid #e7ecf1;
+  border-radius: 10px;
+  background: #ffffff;
+}
+
+.employee-vehicle-icon,
+.employee-booking-icon {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 12px;
+  background: #edf6fc;
+  color: #176da8;
+}
+
+/* =========================================
+   VEHICLE CARD CONTENT
+========================================= */
+
+.employee-vehicle-registration {
+  display: inline-block;
+  margin-top: 16px;
+  color: #6c778b;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+
+.employee-vehicle-content h3 {
+  margin: 6px 0 12px;
+}
+
+.employee-vehicle-details {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  color: #68748a;
+  font-size: 13px;
+}
+
+.employee-vehicle-details span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.employee-available {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin: 17px 0;
+  color: #18865b;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.employee-available > span {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #22a06b;
+}
+
+.employee-status-available {
+  color: #15803d;
+}
+
+.employee-status-reserved {
+  color: #b45309;
+}
+
+.employee-status-booked {
+  color: #b91c1c;
+}
+
+.employee-status-maintenance,
+.employee-status-inactive {
+  color: #64748b;
+}
+
+/* =========================================
+   EMPLOYEE BUTTONS
+========================================= */
+
+.employee-primary-button,
+.employee-secondary-button,
+.employee-cancel-button,
+.employee-add-passenger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 10px 15px;
+  border-radius: 8px;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.employee-primary-button {
+  min-height: 42px;
+  padding: 0 16px;
+  border: 1px solid #176da8;
+  background: #176da8;
+  color: #ffffff;
+  transition: background 0.2s ease;
+}
+
+.employee-primary-button:hover {
+  background: #10598c;
+}
+
+.employee-primary-button:disabled,
+.employee-vehicle-content button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.employee-vehicle-card .employee-primary-button {
+  width: 100%;
+}
+
+.employee-secondary-button {
+  border: 1px solid #dce3e9;
+  background: #ffffff;
+  color: #435365;
+}
+
+.employee-secondary-button:hover {
+  background: #f5f8fa;
+}
+
+.employee-cancel-button {
+  min-height: 34px;
+  border: 1px solid #f0c9c9;
+  background: #fff7f7;
+  color: #bb3838;
+}
+
+/* =========================================
+   EMPLOYEE SEARCH
+========================================= */
+
+.employee-search {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: min(100%, 300px);
+  min-width: 0;
+  min-height: 42px;
+  padding: 0 12px;
+  border: 1px solid #dfe5eb;
+  border-radius: 7px;
+  background: #ffffff;
+  color: #8290a0;
+}
+
+.employee-search:focus-within {
+  border-color: #2688c8;
+  box-shadow: 0 0 0 3px #2688c81a;
+}
+
+.employee-search svg {
+  flex-shrink: 0;
+}
+
+.employee-search input {
+  width: 100%;
+  min-width: 0;
+  min-height: 42px;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: #354456;
+  font: inherit;
+  font-size: 12px;
+}
+
+/* =========================================
+   EMPLOYEE BOOKING LIST
+========================================= */
+
+.employee-booking-list {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  min-width: 0;
+}
+
+.employee-booking-top {
+  align-items: flex-start;
+}
+
+.employee-booking-vehicle {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  min-width: 0;
+}
+
+.employee-booking-vehicle h3 {
+  margin: 0 0 5px;
+}
+
+.employee-booking-vehicle span {
+  color: #7a8597;
+  font-size: 13px;
+}
+
+/* =========================================
+   EMPLOYEE BOOKING STATUS
+   Scoped to avoid overriding admin badges.
+========================================= */
+
+.employee-status {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 10px;
+  border-radius: 20px;
+  white-space: nowrap;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.employee-status.status-pending {
+  color: #9b6900;
+  background: #fff4d6;
+}
+
+.employee-status.status-approved {
+  color: #168153;
+  background: #e5f7ed;
+}
+
+.employee-status.status-rejected {
+  color: #bd3939;
+  background: #ffeded;
+}
+
+.employee-status.status-cancelled {
+  color: #657083;
+  background: #edf0f4;
+}
+
+.employee-status.status-completed {
+  color: #176da8;
+  background: #e9f3fa;
+}
+
+/* =========================================
+   EMPLOYEE BOOKING DETAILS
+========================================= */
+
+.employee-booking-details {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 13px;
+  margin: 20px 0;
+  color: #59667c;
+  font-size: 13px;
+}
+
+.employee-booking-details > div {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+}
+
+.employee-booking-details svg {
+  flex-shrink: 0;
+  color: #7486a5;
+}
+
+.employee-booking-purpose {
+  padding: 12px;
+  border-radius: 8px;
+  background: #f7f8fb;
+  color: #59667c;
+  font-size: 13px;
+}
+
+.employee-booking-footer {
+  padding-top: 13px;
+  border-top: 1px solid #edf0f4;
+  color: #8590a1;
+  font-size: 12px;
+}
+
+.employee-passenger-details {
+  margin: 12px 0;
+  color: #536078;
+  font-size: 13px;
+}
+
+.employee-passenger-details summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.employee-approval-note {
+  margin: 12px 0;
+  padding: 12px;
+  border-left: 3px solid #176da8;
+  background: #f2f8fc;
+  color: #56647d;
+  font-size: 13px;
+}
+
+.employee-approval-note p {
+  margin-bottom: 0;
+}
+
+/* =========================================
+   EMPLOYEE BOOKING TABS
+========================================= */
+
+.employee-tabs {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 22px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #e7ecf1;
+}
+
+.employee-tabs button {
+  min-height: 40px;
+  padding: 0 17px;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  background: transparent;
+  color: #68788a;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition:
+    background 0.2s ease,
+    color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.employee-tabs button:hover {
+  background: #edf6fc;
+  color: #176da8;
+}
+
+.employee-tabs button.active {
+  border-color: #dceaf5;
+  background: #e9f3fa;
+  color: #176da8;
+}
+
+/* =========================================
+   EMPLOYEE EMPTY STATES
+========================================= */
+
+.employee-empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-width: 0;
+  min-height: 190px;
+  padding: 35px 22px;
+  border: 1px solid #e7ecf1;
+  border-radius: 10px;
+  background: #ffffff;
+  color: #788596;
+  text-align: center;
+}
+
+.employee-empty-state > svg {
+  color: #287eaf;
+}
+
+.employee-empty-state h3,
+.employee-empty-state p {
+  margin: 0;
+}
+
+.employee-empty-state h3 {
+  color: #354456;
+  font-size: 17px;
+}
+
+.employee-empty-state p {
+  max-width: 430px;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+/* =========================================
+   EMPLOYEE FEEDBACK MESSAGES
+========================================= */
+
+.employee-success-message,
+.employee-form-error {
+  width: 100%;
+  min-width: 0;
+  margin: 15px 0;
+  padding: 13px 15px;
+  border-radius: 8px;
+  font-size: 13px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.employee-success-message {
+  border: 1px solid #d9e9df;
+  background: #f5faf6;
+  color: #237a43;
+}
+
+.employee-form-error {
+  border: 1px solid #f2cccc;
+  background: #fff1f1;
+  color: #a52b2b;
+}
+
+/* =========================================
+   EMPLOYEE PROFILE
+========================================= */
+
+.employee-profile-card {
+  width: 100%;
+  max-width: 760px;
+  margin-top: 22px;
+}
+
+.employee-profile-heading {
+  justify-content: flex-start;
+  min-width: 0;
+  margin-bottom: 25px;
+  padding-bottom: 22px;
+  border-bottom: 1px solid #edf0f3;
+}
+
+.employee-profile-heading > div:last-child {
+  min-width: 0;
+}
+
+.employee-profile-avatar {
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: #e9f3fa;
+  color: #176da8;
+  font-size: 25px;
+  font-weight: 700;
+}
+
+.employee-profile-heading h2 {
+  margin: 0 0 5px;
+  color: #182334;
+  font-size: 19px;
+}
+
+.employee-profile-heading p {
+  margin: 0 0 9px;
+  color: #748394;
+  font-size: 12px;
+}
+
+.employee-settings-form {
+  display: flex;
+  flex-direction: column;
+  gap: 17px;
+  min-width: 0;
+  padding-top: 0;
+}
+
+.employee-settings-form h3,
+.employee-request-form h3 {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: 0;
+  color: #354158;
+  font-size: 16px;
+}
+
+.employee-settings-form h3 svg {
+  flex-shrink: 0;
+  color: #176da8;
+}
+
+.employee-settings-form label,
+.employee-request-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  color: #435365;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.employee-settings-form input,
+.employee-request-form input,
+.employee-request-form textarea {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  padding: 11px 12px;
+  border: 1px solid #dfe5eb;
+  border-radius: 7px;
+  outline: 0;
+  background: #ffffff;
+  color: #263548;
+  font: inherit;
+  font-size: 13px;
+}
+
+.employee-settings-form input {
+  min-height: 43px;
+}
+
+.employee-request-form input {
+  font-size: 14px;
+}
+
+.employee-settings-form input:focus,
+.employee-request-form input:focus,
+.employee-request-form textarea:focus {
+  border-color: #2688c8;
+  box-shadow: 0 0 0 3px #2688c81a;
+}
+
+.employee-settings-form > button {
+  align-self: flex-start;
+}
+
+.employee-password-card {
+  margin-bottom: 25px;
+}
+
+/* =========================================
+   EMPLOYEE BOOKING REQUEST MODAL
+   Separate from the shared admin modal.
+========================================= */
+
+.employee-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  overflow-y: auto;
+  background: rgb(20 29 45 / 55%);
+}
+
+.employee-request-modal {
+  width: min(680px, 100%);
+  max-height: calc(100vh - 40px);
+  overflow-y: auto;
+  border-radius: 13px;
+  background: #ffffff;
+  box-shadow: 0 20px 60px rgb(0 0 0 / 18%);
+}
+
+.employee-modal-header {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 20px 24px;
+  border-bottom: 1px solid #edf0f4;
+  background: #ffffff;
+}
+
+.employee-modal-header span {
+  color: #176da8;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.employee-modal-header h2 {
+  margin: 6px 0;
+}
+
+.employee-modal-header p {
+  margin: 0;
+  color: #778397;
+  font-size: 13px;
+}
+
+.employee-modal-header > button,
+.employee-passenger-row > button {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  border: 0;
+  border-radius: 7px;
+  background: #f1f3f7;
+  color: #59667c;
+  cursor: pointer;
+}
+
+.employee-request-form {
+  display: grid;
+  gap: 17px;
+  padding: 22px 24px;
+}
+
+.employee-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.employee-request-form textarea {
+  resize: vertical;
+}
+
+.employee-passenger-heading {
+  padding-top: 5px;
+}
+
+.employee-passenger-heading > span {
+  color: #68748a;
+  font-size: 13px;
+}
+
+.employee-passenger-row {
+  display: flex;
+  gap: 9px;
+  min-width: 0;
+}
+
+.employee-passenger-row > input {
+  flex: 1;
+}
+
+.employee-add-passenger {
+  justify-self: start;
+  border: 1px dashed #bdc9df;
+  background: #f7f9ff;
+  color: #176da8;
+}
+
+.employee-add-passenger:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.employee-modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  padding-top: 15px;
+  border-top: 1px solid #edf0f4;
+}

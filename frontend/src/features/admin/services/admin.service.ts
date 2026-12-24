@@ -2,6 +2,7 @@
 import { api } from "../../../shared/services/api";
 
 import type {
+  CreateEmployeeData,
   Employee,
   EmployeeListParams,
   EmployeeListResponse,
@@ -99,6 +100,15 @@ export const adminService = {
   async getEmployee(id: string): Promise<Employee> {
     const response = await api.get<EmployeeResponse>(
       `/admin/employees/${id}`,
+    );
+
+    return response.data.data;
+  },
+
+  async createEmployee(data: CreateEmployeeData): Promise<Employee> {
+    const response = await api.post<EmployeeResponse>(
+      "/admin/employees",
+      data,
     );
 
     return response.data.data;

@@ -10,6 +10,7 @@ export interface EmployeeProfile {
   name: string;
   email: string;
   phone: string;
+  department: string | null;
   role: "EMPLOYEE";
   accountStatus: "PENDING" | "APPROVED" | "REJECTED";
   isPermanentAdmin: boolean;

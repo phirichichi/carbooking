@@ -430,7 +430,8 @@
   font-weight: 650;
 }
 
-.employee-edit-modal form input {
+.employee-edit-modal form input,
+.employee-edit-modal form select {
   width: 100%;
   height: 43px;
   box-sizing: border-box;
@@ -442,7 +443,8 @@
   font-size: 13px;
 }
 
-.employee-edit-modal form input:focus {
+.employee-edit-modal form input:focus,
+.employee-edit-modal form select:focus {
   border-color: #64748b;
   box-shadow: 0 0 0 3px rgb(100 116 139 / 12%);
 }
@@ -523,4 +525,23 @@
   .employee-edit-modal {
     padding: 19px;
   }
+}
+.employee-heading-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.employee-create-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 15px;
+  border: 1px solid #1e293b;
+  border-radius: 9px;
+  background: #1e293b;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
 }

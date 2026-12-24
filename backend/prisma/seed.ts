@@ -64,3 +64,11 @@ async function createPermanentAdmin() {
 
   console.log("Permanent administrator created successfully.");
 }
+
+
+createPermanentAdmin()
+  .catch((error) => {
+    console.error(error);
+    process.exitCode = 1;
+  })
+  .finally(() => prisma.$disconnect());

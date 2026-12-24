@@ -9,7 +9,6 @@ const phoneSchema = z
 
 export const employeeProfileUpdateSchema = z.object({
   name: z.string().trim().min(2).max(100),
-  email: z.string().trim().email().max(150),
   phone: phoneSchema,
 });
 

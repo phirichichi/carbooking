@@ -9,6 +9,7 @@ const profileSelect = {
   name: true,
   email: true,
   phone: true,
+  department: true,
   role: true,
   accountStatus: true,
   isPermanentAdmin: true,
@@ -88,7 +89,6 @@ export const employeeRepository = {
     userId: string,
     data: {
       name: string;
-      email: string;
       phone: string;
     },
   ) {

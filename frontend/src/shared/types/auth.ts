@@ -31,6 +31,7 @@ export interface RegistrationData {
   name: string;
   email: string;
   phone: string;
+  department: string;
   password: string;
   confirmPassword: string;
 }

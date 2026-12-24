@@ -9,6 +9,7 @@ export interface Employee {
   name: string;
   email: string;
   phone: string;
+  department: string | null;
   role: "EMPLOYEE";
   accountStatus: EmployeeAccountStatus;
   isPermanentAdmin: boolean;
@@ -46,4 +47,13 @@ export interface UpdateEmployeeData {
   name: string;
   email: string;
   phone: string;
+  department?: string;
+}
+
+export interface CreateEmployeeData {
+  name: string;
+  email: string;
+  phone: string;
+  department: string;
+  password: string;
 }

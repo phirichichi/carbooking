@@ -820,3 +820,9 @@
   padding-top: 15px;
   border-top: 1px solid #edf0f4;
 }
+
+.employee-settings-form input[readonly] {
+  background: #f1f4f7;
+  color: #6b7a8c;
+  cursor: not-allowed;
+}

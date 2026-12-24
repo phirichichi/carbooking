@@ -10,15 +10,6 @@ import type {
 } from "../schemas/employee.schema.js";
 import { ApiError } from "../utils/api-error.js";
 
-function isPrismaError(error: unknown, code: string): boolean {
-  return (
-    typeof error === "object" &&
-    error !== null &&
-    "code" in error &&
-    error.code === code
-  );
-}
-
 export const employeeService = {
   async getDashboard(userId: string) {
     return employeeRepository.getDashboard(userId);
@@ -38,15 +29,7 @@ export const employeeService = {
     userId: string,
     input: EmployeeProfileUpdateInput,
   ) {
-    try {
-      return await employeeRepository.updateProfile(userId, input);
-    } catch (error) {
-      if (isPrismaError(error, "P2002")) {
-        throw new ApiError(409, "This email address is already in use");
-      }
-
-      throw error;
-    }
+    return employeeRepository.updateProfile(userId, input);
   },
 
   async changePassword(userId: string, input: EmployeePasswordInput) {

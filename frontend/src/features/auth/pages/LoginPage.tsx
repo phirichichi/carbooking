@@ -11,10 +11,12 @@ import {
   Mail,
   User,
   Phone,
+  Building2,
 } from "lucide-react";
 
 import { AxiosError } from "axios";
 
+import { DEPARTMENTS } from "../../../shared/constants/departments";
 import { useAuth } from "../../../shared/contexts/useAuth";
 
 export default function LoginPage() {
@@ -30,6 +32,7 @@ export default function LoginPage() {
 
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
+  const [department, setDepartment] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
 
   const [error, setError] = useState("");
@@ -110,6 +113,7 @@ export default function LoginPage() {
         name,
         email,
         phone,
+        department,
         password,
         confirmPassword,
       });
@@ -119,6 +123,7 @@ export default function LoginPage() {
       setName("");
       setEmail("");
       setPhone("");
+      setDepartment("");
       setPassword("");
       setConfirmPassword("");
     } catch (err: unknown) {
@@ -363,6 +368,30 @@ export default function LoginPage() {
                       maxLength={20}
                       required
                     />
+                  </div>
+
+                  <label htmlFor="register-department">
+                    Department
+                  </label>
+
+                  <div className="input-wrapper">
+                    <Building2 size={18} />
+
+                    <select
+                      id="register-department"
+                      value={department}
+                      onChange={(event) => setDepartment(event.target.value)}
+                      required
+                    >
+                      <option value="" disabled>
+                        Select your department
+                      </option>
+                      {DEPARTMENTS.map((item) => (
+                        <option key={item} value={item}>
+                          {item}
+                        </option>
+                      ))}
+                    </select>
                   </div>
 
                   <label htmlFor="register-password">

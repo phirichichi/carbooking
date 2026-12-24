@@ -1,4 +1,6 @@
 // backend/src/services/admin.service.ts
+import bcrypt from "bcryptjs";
+
 import { Prisma } from "../generated/prisma/client.js";
 
 import { userRepository } from "../repositories/user.repository.js";
@@ -11,6 +13,7 @@ import type {
 } from "../schemas/booking.schema.js";
 
 import type {
+  CreateEmployeeInput,
   EmployeeListInput,
   UpdateEmployeeInput,
 } from "../schemas/admin.schema.js";
@@ -76,6 +79,27 @@ export const adminService = {
 
   async getEmployee(id: string) {
     return getEmployeeOrThrow(id);
+  },
+
+  // Accounts made by an administrator are approved straight away.
+  async createEmployee({ password, ...details }: CreateEmployeeInput) {
+    const passwordHash = await bcrypt.hash(password, 12);
+
+    try {
+      return await userRepository.createEmployee(
+        { ...details, passwordHash },
+        "APPROVED",
+      );
+    } catch (error) {
+      if (isUniqueConstraintError(error)) {
+        throw new ApiError(
+          409,
+          "An account with this email address already exists",
+        );
+      }
+
+      throw error;
+    }
   },
 
   async updateEmployee(

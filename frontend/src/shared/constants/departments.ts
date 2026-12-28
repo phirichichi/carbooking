@@ -1,2 +1,2 @@
 // Keep in step with backend/src/schemas/departments.ts
-export const DEPARTMENTS = ["Administration", "Finance", "Human Resources", "IT", "Operations", "Procurement", "Sales and Marketing"] as const;
+export const DEPARTMENTS = ["IT", "Marketing", "Creatives", "Accounts", "Newsroom", "Musanza", "Production", "Post-production"] as const;

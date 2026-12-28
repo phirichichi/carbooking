@@ -205,7 +205,7 @@ export default function EmployeeManagementPage() {
       name: employee.name,
       email: employee.email,
       phone: employee.phone,
-      department: employee.department ?? undefined,
+      department: DEPARTMENTS.find((item) => item === employee.department),
     });
 
     setError("");

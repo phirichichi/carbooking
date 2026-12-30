@@ -74,8 +74,24 @@ export default function BookingRequestsPage() {
   }, []);
 
   useEffect(() => {
-    void loadBookings();
-  }, [loadBookings]);
+    let active = true;
+
+    bookingService
+      .getRequests({ page: 1, limit: 100 })
+      .then((result) => {
+        if (active) setBookings(result.bookings);
+      })
+      .catch((err: unknown) => {
+        if (active) setError(getErrorMessage(err));
+      })
+      .finally(() => {
+        if (active) setLoading(false);
+      });
+
+    return () => {
+      active = false;
+    };
+  }, []);
 
   function resetDecisionForm() {
     setSelected(null);

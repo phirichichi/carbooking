@@ -11,11 +11,14 @@ import {
   Search,
   ShieldCheck,
   UserCheck,
+  UserPlus,
   UserX,
   X,
 } from "lucide-react";
 
 import { adminService } from "../services/admin.service";
+import CreateEmployeeModal from "../components/CreateEmployeeModal";
+import { DEPARTMENTS } from "../../../shared/constants/departments";
 
 import type {
   Employee,
@@ -106,6 +109,8 @@ export default function EmployeeManagementPage() {
 
   const [error, setError] = useState("");
   const [success, setSuccess] = useState("");
+
+  const [creating, setCreating] = useState(false);
 
   const [selectedEmployee, setSelectedEmployee] =
     useState<Employee | null>(null);
@@ -200,6 +205,7 @@ export default function EmployeeManagementPage() {
       name: employee.name,
       email: employee.email,
       phone: employee.phone,
+      department: DEPARTMENTS.find((item) => item === employee.department),
     });
 
     setError("");
@@ -246,6 +252,7 @@ export default function EmployeeManagementPage() {
           name: form.name.trim(),
           email: form.email.trim(),
           phone: form.phone.trim(),
+          department: form.department || undefined,
         },
       );
 
@@ -361,15 +368,29 @@ export default function EmployeeManagementPage() {
           </p>
         </div>
 
-        <button
-          type="button"
-          className="employee-refresh-button"
-          onClick={() => void loadEmployees()}
-          disabled={loading}
-        >
-          <RefreshCw size={17} />
-          Refresh
-        </button>
+        <div className="employee-heading-actions">
+          <button
+            type="button"
+            className="employee-create-button"
+            onClick={() => {
+              setSuccess("");
+              setCreating(true);
+            }}
+          >
+            <UserPlus size={17} />
+            Create employee
+          </button>
+
+          <button
+            type="button"
+            className="employee-refresh-button"
+            onClick={() => void loadEmployees()}
+            disabled={loading}
+          >
+            <RefreshCw size={17} />
+            Refresh
+          </button>
+        </div>
       </section>
 
       <section className="employee-summary">
@@ -460,6 +481,7 @@ export default function EmployeeManagementPage() {
               <tr>
                 <th>Employee</th>
                 <th>Contact</th>
+                <th>Department</th>
                 <th>Registered</th>
                 <th>Approval</th>
                 <th>Account</th>
@@ -470,13 +492,13 @@ export default function EmployeeManagementPage() {
             <tbody>
               {loading ? (
                 <tr>
-                  <td colSpan={6} className="employee-table-message">
+                  <td colSpan={7} className="employee-table-message">
                     Loading employee accounts...
                   </td>
                 </tr>
               ) : employees.length === 0 ? (
                 <tr>
-                  <td colSpan={6} className="employee-table-message">
+                  <td colSpan={7} className="employee-table-message">
                     No employee accounts found.
                   </td>
                 </tr>
@@ -499,6 +521,8 @@ export default function EmployeeManagementPage() {
                     </td>
 
                     <td>{employee.phone}</td>
+
+                    <td>{employee.department ?? "Not set"}</td>
 
                     <td>{formatDate(employee.createdAt)}</td>
 
@@ -617,6 +641,17 @@ export default function EmployeeManagementPage() {
         </div>
       </section>
 
+      {creating && (
+        <CreateEmployeeModal
+          onClose={() => setCreating(false)}
+          onCreated={(name) => {
+            setCreating(false);
+            setSuccess(`Account created for ${name}.`);
+            void loadEmployees();
+          }}
+        />
+      )}
+
       {selectedEmployee && (
         <div
           className="employee-modal-backdrop"
@@ -702,6 +737,26 @@ export default function EmployeeManagementPage() {
                   maxLength={20}
                   required
                 />
+              </label>
+
+              <label>
+                Department
+
+                <select
+                  value={form.department ?? ""}
+                  onChange={(event) =>
+                    updateForm("department", event.target.value)
+                  }
+                >
+                  <option value="" disabled>
+                    Not set
+                  </option>
+                  {DEPARTMENTS.map((item) => (
+                    <option key={item} value={item}>
+                      {item}
+                    </option>
+                  ))}
+                </select>
               </label>
 
               <div className="employee-modal-actions">

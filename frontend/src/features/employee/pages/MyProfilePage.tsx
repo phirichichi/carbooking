@@ -49,14 +49,13 @@ export default function MyProfilePage() {
     try {
       const updated = await employeeService.updateProfile({
         name,
-        email,
         phone,
       });
 
       setProfile(updated);
       setMessage("Your profile has been updated.");
     } catch {
-      setError("Unable to update your profile. Check your email address.");
+      setError("Unable to update your profile.");
     } finally {
       setSaving(false);
     }
@@ -141,8 +140,15 @@ export default function MyProfilePage() {
               required
               type="email"
               value={email}
-              onChange={(e) => setEmail(e.target.value)}
+              readOnly
+              aria-describedby="email-locked-note"
             />
+            <small id="email-locked-note">Your email address cannot be changed.</small>
+          </label>
+
+          <label>
+            Department
+            <input value={profile?.department ?? "Not set"} readOnly />
           </label>
 
           <label>

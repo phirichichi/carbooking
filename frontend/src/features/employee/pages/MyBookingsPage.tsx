@@ -37,8 +37,24 @@ export default function MyBookingsPage() {
   }, []);
 
   useEffect(() => {
-    void loadBookings();
-  }, [loadBookings]);
+    let active = true;
+
+    employeeService
+      .getBookings({ limit: 100 })
+      .then((result) => {
+        if (active) setBookings(result.bookings);
+      })
+      .catch(() => {
+        if (active) setError("Unable to load your bookings.");
+      })
+      .finally(() => {
+        if (active) setLoading(false);
+      });
+
+    return () => {
+      active = false;
+    };
+  }, []);
 
   async function handleCancel(id: string) {
     if (!window.confirm("Are you sure you want to cancel this request?")) {

@@ -135,6 +135,16 @@
   box-shadow: 0 0 0 3px #2688c81a;
 }
 
+.input-wrapper select {
+  border: 0;
+  outline: 0;
+  width: 100%;
+  min-width: 0;
+  height: 100%;
+  color: #182334;
+  background: transparent;
+}
+
 .input-wrapper input {
   border: 0;
   outline: 0;

@@ -1,5 +1,6 @@
 // backend/src/schemas/auth.schema.ts
 import { z } from "zod";
+import { DEPARTMENTS } from "./departments.js";
 
 export const loginSchema = z.object({
   email: z
@@ -34,6 +35,8 @@ export const registerSchema = z
       .trim()
       .min(7, "Enter a valid phone number")
       .max(20, "Phone number is too long"),
+
+    department: z.enum(DEPARTMENTS, "Select your department"),
 
     password: z
       .string()

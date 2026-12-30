@@ -2,6 +2,7 @@
 import type { Request, Response, NextFunction } from "express";
 
 import {
+  createEmployeeSchema,
   employeeApprovalSchema,
   employeeIdSchema,
   employeeListSchema,
@@ -62,6 +63,26 @@ export const adminController = {
 
       res.status(200).json({
         status: "success",
+        data: employee,
+      });
+    } catch (error) {
+      next(error);
+    }
+  },
+
+  async createEmployee(
+    req: Request,
+    res: Response,
+    next: NextFunction,
+  ) {
+    try {
+      const input = createEmployeeSchema.parse(req.body);
+
+      const employee = await adminService.createEmployee(input);
+
+      res.status(201).json({
+        status: "success",
+        message: "Employee account created successfully",
         data: employee,
       });
     } catch (error) {

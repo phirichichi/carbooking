@@ -37,7 +37,6 @@ export const employeeService = {
 
   async updateProfile(input: {
     name: string;
-    email: string;
     phone: string;
   }): Promise<EmployeeProfile> {
     const response = await api.patch<

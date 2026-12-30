@@ -31,6 +31,11 @@ router.get(
   adminController.getEmployees,
 );
 
+router.post(
+  "/employees",
+  adminController.createEmployee,
+);
+
 router.get(
   "/employees/:id",
   adminController.getEmployee,

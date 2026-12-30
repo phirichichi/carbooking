@@ -42,6 +42,7 @@ export const authService = {
         name: input.name,
         email: input.email,
         phone: input.phone,
+        department: input.department,
         passwordHash,
       });
 

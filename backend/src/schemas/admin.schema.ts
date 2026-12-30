@@ -1,5 +1,6 @@
 // backend/src/schemas/admin.schema.ts
 import { z } from "zod";
+import { DEPARTMENTS } from "./departments.js";
 
 export const employeeListSchema = z.object({
   search: z.string().trim().max(100).optional(),
@@ -40,16 +41,27 @@ export const updateEmployeeSchema = z
       .min(7, "Enter a valid phone number")
       .max(20, "Phone number is too long")
       .optional(),
+
+    department: z.enum(DEPARTMENTS).optional(),
   })
   .refine(
     (data) =>
       data.name !== undefined ||
       data.email !== undefined ||
-      data.phone !== undefined,
+      data.phone !== undefined ||
+      data.department !== undefined,
     {
       message: "At least one employee field must be provided",
     },
   );
+
+export const createEmployeeSchema = z.object({
+  name: z.string().trim().min(2).max(100),
+  email: z.string().trim().email().transform((value) => value.toLowerCase()),
+  phone: z.string().trim().min(7).max(20),
+  department: z.enum(DEPARTMENTS),
+  password: z.string().min(8).max(50),
+});
 
 export const employeeApprovalSchema = z.object({
   accountStatus: z.enum(["APPROVED", "REJECTED"]),
@@ -64,4 +76,5 @@ export const employeeIdSchema = z.object({
 });
 
 export type EmployeeListInput = z.infer<typeof employeeListSchema>;
+export type CreateEmployeeInput = z.infer<typeof createEmployeeSchema>;
 export type UpdateEmployeeInput = z.infer<typeof updateEmployeeSchema>;

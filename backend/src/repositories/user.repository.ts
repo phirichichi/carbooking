@@ -5,6 +5,7 @@ export interface CreateEmployeeData {
   name: string;
   email: string;
   phone: string;
+  department: string;
   passwordHash: string;
 }
 
@@ -20,6 +21,7 @@ export interface UpdateEmployeeData {
   name?: string;
   email?: string;
   phone?: string;
+  department?: string;
 }
 
 const employeeSelect = {
@@ -27,6 +29,7 @@ const employeeSelect = {
   name: true,
   email: true,
   phone: true,
+  department: true,
   role: true,
   accountStatus: true,
   isPermanentAdmin: true,
@@ -50,6 +53,7 @@ export const userRepository = {
         name: true,
         email: true,
         phone: true,
+        department: true,
         role: true,
         accountStatus: true,
         isPermanentAdmin: true,
@@ -59,15 +63,19 @@ export const userRepository = {
     });
   },
 
-  createEmployee(data: CreateEmployeeData) {
+  createEmployee(
+    data: CreateEmployeeData,
+    accountStatus: "PENDING" | "APPROVED" = "PENDING",
+  ) {
     return prisma.user.create({
       data: {
         name: data.name,
         email: data.email,
         phone: data.phone,
+        department: data.department,
         passwordHash: data.passwordHash,
         role: "EMPLOYEE",
-        accountStatus: "PENDING",
+        accountStatus,
         isPermanentAdmin: false,
       },
       select: employeeSelect,
